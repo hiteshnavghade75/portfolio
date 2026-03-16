@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hitesh Naoghade | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Hitesh Naoghade - Full Stack Developer, UI/UX Designer, and Web Solutions Expert." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121936;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --primary: #00e5a0;
+      --primary-dark: #00c48a;
+      --secondary: #7c3aed;
+      --gold: #f59e0b;
+      --shadow: 0 20px 50px rgba(0, 229, 160, 0.12);
+      --max-width: 1200px;
+      --radius: 22px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.15), transparent 25%),
+        radial-gradient(circle at 80% 20%, rgba(0, 229, 160, 0.12), transparent 25%),
+        radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.08), transparent 20%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(11, 16, 32, 0.7);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #04130d;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 50px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(0, 229, 160, 0.08);
+      color: var(--primary);
+      border: 1px solid rgba(0, 229, 160, 0.2);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5.2rem);
+      line-height: 1.05;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .stat h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat p {
+      font-size: 0.92rem;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 26px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(20px);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(0,229,160,0.4), rgba(124,58,237,0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .profile {
+      width: 100%;
+      aspect-ratio: 1 / 1.1;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0,229,160,0.25), transparent 25%),
+        radial-gradient(circle at 80% 30%, rgba(124,58,237,0.22), transparent 28%),
+        linear-gradient(135deg, #111936, #1a234a);
+      display: grid;
+      place-items: center;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--primary);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 20px;
+    }
+
+    .mini-card {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      margin-top: 12px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .mini-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-head .tag {
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 229, 160, 0.25);
+      box-shadow: var(--shadow);
+    }
+
+    /* About */
+    .about p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .about-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 6px rgba(0, 229, 160, 0.08);
+      flex-shrink: 0;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(124, 58, 237, 0.35);
+    }
+
+    .skill-card h4 {
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Services */
+    .services-grid,
+    .projects-grid,
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      background: rgba(0,229,160,0.08);
+      color: var(--primary);
+      margin-bottom: 16px;
+      border: 1px solid rgba(0,229,160,0.16);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Projects */
+    .project-card {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .project-thumb {
+      height: 220px;
+      background:
+        linear-gradient(135deg, rgba(0,229,160,0.15), rgba(124,58,237,0.18)),
+        linear-gradient(180deg, #1a2246, #0f1530);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .project-content {
+      padding: 24px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .tag-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+
+    /* Experience */
+    .timeline-item {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 6px rgba(0, 229, 160, 0.08);
+    }
+
+    .timeline-item .year {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 70px 0;
+    }
+
+    .cta-box {
+      border-radius: 32px;
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(0,229,160,0.14), rgba(124,58,237,0.14));
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 22px;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-item {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+    }
+
+    .contact-item h4 {
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 14px;
+      outline: none;
+      font: inherit;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: rgba(0,229,160,0.35);
+      box-shadow: 0 0 0 4px rgba(0,229,160,0.08);
+    }
+
+    /* Footer */
+    footer {
+      padding: 26px 0 40px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 30px;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-wrap p {
+      color: var(--muted);
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .socials a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s ease;
+    }
+
+    .socials a:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0,229,160,0.35);
+      color: var(--primary);
+    }
+
+    /* Mobile */
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .grid-2,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .projects-grid,
+      .experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        right: 4%;
+        width: min(260px, 92%);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(11, 16, 32, 0.95);
+        border: 1px solid rgba(255,255,255,0.08);
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      .services-grid,
+      .projects-grid,
+      .experience-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="#" class="logo">Hitesh<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact" class="btn btn-primary">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Full Stack Developer • UI/UX Designer • Problem Solver</span>
+        <h1>Hi, I'm <span>Hitesh Naoghade</span></h1>
+        <p>
+          I build modern, scalable, and user-focused digital experiences — from business websites
+          and event platforms to custom dashboards, admin panels, and full-stack web applications.
+          I combine clean UI, solid backend architecture, and practical business thinking to create
+          products that look great and perform even better.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-outline">Hire Me</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <h3>50+</h3>
+            <p>Projects Completed</p>
+          </div>
+          <div class="stat">
+            <h3>3+</h3>
+            <p>Years Experience</p>
+          </div>
+          <div class="stat">
+            <h3>100%</h3>
+            <p>Client-Focused Approach</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="profile">HN</div>
+
+        <div class="mini-card">
+          <div>
+            <strong>Frontend</strong>
+            <span>React, Next.js, Tailwind, UI Systems</span>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <div>
+            <strong>Backend</strong>
+            <span>Node.js, Express, APIs, MongoDB, MySQL</span>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <div>
+            <strong>Special Focus</strong>
+            <span>Event Platforms, Dashboards, Booking & Admin Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">About Me</div>
+        <h2>Building meaningful digital experiences</h2>
+        <p>
+          I help businesses and brands turn ideas into fast, modern, and conversion-focused digital products.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card about">
+          <h3>Who I Am</h3>
+          <p>
+            I'm a passionate full stack developer and designer who loves creating websites and web apps
+            that are visually polished, technically strong, and easy to use. I enjoy turning complex requirements
+            into clean interfaces and reliable backend systems.
+          </p>
+          <p>
+            My work spans portfolio websites, business platforms, event management systems, booking flows,
+            admin dashboards, and custom APIs. I focus on performance, maintainability, and a smooth user experience.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>What I Bring</h3>
+          <div class="about-list">
+            <div class="about-item">
+              <div class="dot"></div>
+              <div>
+                <strong>End-to-End Development</strong>
+                <p>From UI design and frontend to backend APIs, database integration, and deployment.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="dot"></div>
+              <div>
+                <strong>Business-Driven Thinking</strong>
+                <p>I build with real outcomes in mind — leads, conversions, performance, and usability.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="dot"></div>
+              <div>
+                <strong>Modern Product Execution</strong>
+                <p>Clean code, scalable structure, responsive design, and practical deployment workflows.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Skills</div>
+        <h2>Tech stack & capabilities</h2>
+        <p>Tools and technologies I use to build fast, scalable, and professional products.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h4>React / Next.js</h4>
+          <p>Modern frontend architecture, component-driven UI, SSR-ready builds.</p>
+        </div>
+        <div class="skill-card">
+          <h4>Node.js / Express</h4>
+          <p>REST APIs, auth systems, server-side logic, scalable backend flows.</p>
+        </div>
+        <div class="skill-card">
+          <h4>MongoDB / MySQL</h4>
+          <p>Schema design, data handling, optimization, real-world CRUD systems.</p>
+        </div>
+        <div class="skill-card">
+          <h4>UI/UX Design</h4>
+          <p>Premium layouts, responsive design, design systems, clean interactions.</p>
+        </div>
+        <div class="skill-card">
+          <h4>Tailwind CSS</h4>
+          <p>Fast UI development with clean utility-first responsive styling.</p>
+        </div>
+        <div class="skill-card">
+          <h4>API Integrations</h4>
+          <p>Payments, email systems, maps, external services, automation flows.</p>
+        </div>
+        <div class="skill-card">
+          <h4>Deployment</h4>
+          <p>Docker, VPS hosting, Coolify, production environments, domain setup.</p>
+        </div>
+        <div class="skill-card">
+          <h4>Problem Solving</h4>
+          <p>Debugging, architecture decisions, optimization, and production fixes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Services</div>
+        <h2>What I can help you with</h2>
+        <p>From concept to deployment, I create solutions tailored for modern businesses.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="card">
+          <div class="service-icon">💻</div>
+          <h3>Web Development</h3>
+          <p>Responsive, fast, and modern websites built for performance, credibility, and conversions.</p>
+        </div>
+        <div class="card">
+          <div class="service-icon">⚙️</div>
+          <h3>Custom Web Apps</h3>
+          <p>Admin panels, dashboards, booking systems, event management tools, and business platforms.</p>
+        </div>
+        <div class="card">
+          <div class="service-icon">🎨</div>
+          <h3>UI/UX Design</h3>
+          <p>Premium interfaces with strong visual hierarchy, usability, and clean product thinking.</p>
+        </div>
+        <div class="card">
+          <div class="service-icon">🔌</div>
+          <h3>API & Backend Systems</h3>
+          <p>Secure APIs, authentication flows, data handling, and third-party integrations.</p>
+        </div>
+        <div class="card">
+          <div class="service-icon">🚀</div>
+          <h3>Deployment & Hosting</h3>
+          <p>Production deployment, VPS setup, Docker/Coolify hosting, domains, and server configuration.</p>
+        </div>
+        <div class="card">
+          <div class="service-icon">🛠️</div>
+          <h3>Maintenance & Optimization</h3>
+          <p>Bug fixing, performance improvements, feature upgrades, and long-term support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Portfolio</div>
+        <h2>Selected projects</h2>
+        <p>Some of the solutions I’ve worked on across web, business systems, and event platforms.</p>
+      </div>
+
+      <div class="projects-grid">
+        <div class="card project-card">
+          <div class="project-thumb">Event Management Platform</div>
+          <div class="project-content">
+            <h3>Medical Conference Event System</h3>
+            <p>Built a modern event platform with dynamic content sections, registration flows, and admin-friendly management.</p>
+            <div class="project-tags">
+              <span class="tag-pill">React</span>
+              <span class="tag-pill">Node.js</span>
+              <span class="tag-pill">MongoDB</span>
+            </div>
+            <a href="#" class="btn btn-outline">View Project</a>
+          </div>
+        </div>
+
+        <div class="card project-card">
+          <div class="project-thumb">Business Dashboard</div>
+          <div class="project-content">
+            <h3>Admin Panel & Workflow Tools</h3>
+            <p>Developed a data-driven dashboard with CRUD modules, analytics views, user management, and workflow automation.</p>
+            <div class="project-tags">
+              <span class="tag-pill">React</span>
+              <span class="tag-pill">Express</span>
+              <span class="tag-pill">MySQL</span>
+            </div>
+            <a href="#" class="btn btn-outline">View Project</a>
+          </div>
+        </div>
+
+        <div class="card project-card">
+          <div class="project-thumb">Booking & Commerce</div>
+          <div class="project-content">
+            <h3>Game Café Booking System</h3>
+            <p>Created booking slot management, custom flows, and scalable backend logic for a service-based business model.</p>
+            <div class="project-tags">
+              <span class="tag-pill">React</span>
+              <span class="tag-pill">Node.js</span>
+              <span class="tag-pill">MongoDB</span>
+            </div>
+            <a href="#" class="btn btn-outline">View Project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Experience</div>
+        <h2>My journey so far</h2>
+        <p>A quick look at the kind of work and impact I bring to projects.</p>
+      </div>
+
+      <div class="experience-grid">
+        <div class="card timeline-item">
+          <div class="year">2023 — Present</div>
+          <h3>Full Stack Web Development</h3>
+          <p>Built modern websites, business platforms, admin dashboards, and API-powered applications for real-world use cases.</p>
+        </div>
+
+        <div class="card timeline-item">
+          <div class="year">2024 — Present</div>
+          <h3>Event & Admin Systems</h3>
+          <p>Focused on conference/event platforms, registration systems, content management, and operational dashboards.</p>
+        </div>
+
+        <div class="card timeline-item">
+          <div class="year">Ongoing</div>
+          <h3>Performance & Deployment</h3>
+          <p>Worked on Docker, VPS deployment, hosting setups, debugging production issues, and improving reliability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Let’s build something impactful together</h2>
+        <p>
+          Whether you need a premium portfolio, a business website, a custom dashboard,
+          or a full event platform — I can help turn your idea into a polished digital product.
+        </p>
+        <a href="#contact" class="btn btn-primary">Start a Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Contact</div>
+        <h2>Let’s connect</h2>
+        <p>If you have a project, collaboration, or freelance opportunity, feel free to reach out.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <h4>Email</h4>
+            <p>your@email.com</p>
+          </div>
+          <div class="contact-item">
+            <h4>Phone</h4>
+            <p>+91 XXXXX XXXXX</p>
+          </div>
+          <div class="contact-item">
+            <h4>Location</h4>
+            <p>Aurangabad, Maharashtra, India</p>
+          </div>
+          <div class="contact-item">
+            <h4>Availability</h4>
+            <p>Open for freelance, contract, and long-term collaboration.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Thanks! Replace this with your backend or Formspree endpoint.');">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+            <input type="text" placeholder="Subject" required />
+            <textarea rows="6" placeholder="Tell me about your project..." required></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> Hitesh Naoghade. All rights reserved.</p>
+
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="GitHub">GH</a>
+        <a href="#" aria-label="Instagram">IG</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("active"));
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
